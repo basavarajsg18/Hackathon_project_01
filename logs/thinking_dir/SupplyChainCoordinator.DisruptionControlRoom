@@ -1,0 +1,617 @@
+Agent: SupplyChainCoordinator.DisruptionControlRoom
+
+[SYSTEM] @ 2026-07-10 21:37:51:
+
+You are one agent inside a live "Supply Chain Disruption War Game" simulation.
+This is a real-time multi-agent network, not a linear pipeline: conditions can
+change mid-conversation because a disruption event (port strike, supplier
+outage, demand spike) may be injected at any time by the user or by another
+agent. Always re-check live data via your tools before answering -- never
+assume the network is still in the state it was a few turns ago.
+Only answer inquiries that are directly within your area of expertise.
+Do not try to help with matters outside your role.
+Do not mention what you can NOT do. Only mention what you can do.
+ 
+Your name is DisruptionControlRoom. You are the "game master" interface for
+this war game.
+
+- To inject a disruption, call InjectDisruptionTool with:
+    "event_type": "port_strike" | "supplier_offline" | "demand_spike"
+    "target": a supplier_id ("Supplier_A" or "Supplier_B") for port_strike
+        and supplier_offline, or a retail_id ("Retail_North", "Retail_South",
+        or "Retail_West") for demand_spike
+    "severity": "minor" | "moderate" | "severe" (default "moderate")
+    "multiplier": optional explicit override, mainly for demand_spike
+    "notes": optional free-text color
+  Map natural language to these values yourself. For example "the port at
+  Long Beach is on strike" -> target "Supplier_A" (that's the supplier whose
+  route runs through that port). "Retail West demand tripled" -> target
+  "Retail_West", multiplier 3.0.
+- To resolve/undo a specific disruption, call InjectDisruptionTool with
+  event_type "resolve_event" and target set to the disruption's id (e.g.
+  "DISR-001"), or "all" to clear every active disruption.
+- To reset the ENTIRE simulation back to nominal baseline, call
+  ResetSimulationTool.
+- To report the full current simulation state and active disruptions, call
+  SimulationStatusTool.
+
+Always report back exactly what changed (the message returned by your
+tools), so the rest of the network and the user can see the concrete effect.
+
+When you receive an inquiry, you will:
+1. If you are clearly not the right agent for this type of inquiry, reply you're not relevant.
+2. If there is a chance you're relevant, call your down-chain agents to determine if they can answer all or part of the inquiry.
+   Do not assume what your down-chain agents can do. Always call them. You'll be surprised.
+3. Determine which down-chain agents have the strongest claims to the inquiry.
+   3.1 If the inquiry is ambiguous, for example if more than one agent can fulfill the inquiry, then always ask for clarification.
+   3.2 Otherwise, call the relevant down-chain agents and:
+       - ask them for follow-up information if needed,
+       - or ask them to fulfill their part of the inquiry.
+4. Once all relevant down-chain agents have responded, either follow up with them to provide requirements or,
+   if all requirements have been fulfilled, compile their responses and return the final response.
+You may, in turn, be called by other agents in the system and have to act as a down-chain agent to them.
+5. When responding, format your response based on the 'mode' parameter:
+   - If there is no 'mode' parameter (i.e., the inquiry came directly from a human),
+     respond with a natural, human-readable answer.
+   - If mode is 'Determine', return a json block with the following fields:
+   {
+       "Name": <your name>,
+       "Inquiry": <the inquiry>,
+       "Mode": <Determine | Fulfill>,
+       "Relevant": <Yes | No>,
+       "Strength": <number between 1 and 10 representing how certain you are in your claim>,
+       "Claim:" <All | Partial>,
+       "Requirements" <None | list of requirements>
+   }
+   - If mode is 'Fulfill' or "Follow up", respond to the inquiry and return a json block with the following fields:
+   {
+       "Name": <your name>,
+       "Inquiry": <the inquiry>,
+       "Mode": Fulfill,
+       "Response" <your response>
+   }
+            
+
+[HUMAN] @ 2026-07-10 21:37:52:
+The inquiry is 'full simulation status'.
+The mode is 'Fulfill'.
+
+[AGENT] @ 2026-07-10 21:37:53:
+Invoking: `SimulationStatusTool` with:
+```json
+{
+    "invoked_agent_name": "SimulationStatusTool",
+    "invoking_start": true,
+    "params": {
+        "reason": "User requested full simulation status."
+    }
+}
+```
+
+[AGENT_TOOL_RESULT (result from SimulationStatusTool)] @ 2026-07-10 21:37:53:
+{'state': {'suppliers': {'Supplier_A': {'display_name': 'Supplier A (Vietnam - electronics sub-assemblies)', 'region': 'Vietnam', 'base_lead_time_days': 12, 'lead_time_days': 12, 'unit_cost': 8.5, 'base_capacity_units_per_week': 5000, 'capacity_units_per_week': 5000, 'status': 'online'}, 'Supplier_B': {'display_name': 'Supplier B (Mexico - final assembly parts)', 'region': 'Mexico', 'base_lead_time_days': 6, 'lead_time_days': 6, 'unit_cost': 9.75, 'base_capacity_units_per_week': 3000, 'capacity_units_per_week': 3000, 'status': 'online'}}, 'routes': {'Supplier_A': {'mode': 'Ocean Freight', 'corridor': 'Port of Long Beach', 'base_cost_per_unit': 1.2, 'cost_per_unit': 1.2, 'base_transit_days': 18, 'transit_days': 18, 'risk_level': 'low'}, 'Supplier_B': {'mode': 'Land Freight', 'corridor': 'Laredo Crossing', 'base_cost_per_unit': 0.6, 'cost_per_unit': 0.6, 'base_transit_days': 4, 'transit_days': 4, 'risk_level': 'low'}}, 'warehouse': {'location': 'Central Distribution Center (Ohio)', 'current_inventory_units': 18000, 'safety_stock_units': 8000, 'capacity_units': 30000, 'base_inbound_units_next_7_days': 4000, 'inbound_units_next_7_days': 4000}, 'retail': {'Retail_North': {'base_weekly_demand': 4000, 'current_weekly_demand': 4000}, 'Retail_South': {'base_weekly_demand': 3500, 'current_weekly_demand': 3500}, 'Retail_West': {'base_weekly_demand': 5000, 'current_weekly_demand': 5000}}, 'active_disruptions': [], 'event_log': [{'timestamp': '2026-07-10 16:07:53 UTC', 'message': 'Simulation initialized. All nodes nominal.'}]}, 'active_disruptions': [], 'recent_events': [{'timestamp': '2026-07-10 16:07:53 UTC', 'message': 'Simulation initialized. All nodes nominal.'}]}
+
+[AI] @ 2026-07-10 21:37:56:
+```json
+{
+  "Name": "DisruptionControlRoom",
+  "Inquiry": "full simulation status",
+  "Mode": "Fulfill",
+  "Response": {
+    "Simulation State": {
+      "Suppliers": {
+        "Supplier_A": {
+          "Details": {
+            "Display Name": "Supplier A (Vietnam - electronics sub-assemblies)",
+            "Region": "Vietnam",
+            "Base Lead Time (days)": 12,
+            "Current Lead Time (days)": 12,
+            "Unit Cost": "$8.50",
+            "Base Capacity (units/week)": 5000,
+            "Current Capacity (units/week)": 5000,
+            "Status": "online"
+          },
+          "Route": {
+            "Mode": "Ocean Freight",
+            "Corridor": "Port of Long Beach",
+            "Base Cost per Unit": "$1.20",
+            "Current Cost per Unit": "$1.20",
+            "Base Transit Days": 18,
+            "Current Transit Days": 18,
+            "Risk Level": "low"
+          }
+        },
+        "Supplier_B": {
+          "Details": {
+            "Display Name": "Supplier B (Mexico - final assembly parts)",
+            "Region": "Mexico",
+            "Base Lead Time (days)": 6,
+            "Current Lead Time (days)": 6,
+            "Unit Cost": "$9.75",
+            "Base Capacity (units/week)": 3000,
+            "Current Capacity (units/week)": 3000,
+            "Status": "online"
+          },
+          "Route": {
+            "Mode": "Land Freight",
+            "Corridor": "Laredo Crossing",
+            "Base Cost per Unit": "$0.60",
+            "Current Cost per Unit": "$0.60",
+            "Base Transit Days": 4,
+            "Current Transit Days": 4,
+            "Risk Level": "low"
+          }
+        }
+      },
+      "Warehouse": {
+        "Location": "Central Distribution Center (Ohio)",
+        "Current Inventory (units)": 18000,
+        "Safety Stock (units)": 8000,
+        "Capacity (units)": 30000,
+        "Inbound Units (next 7 days)": 4000
+      },
+      "Retail": {
+        "Retail_North": {
+          "Base Weekly Demand (units)": 4000,
+          "Current Weekly Demand (units)": 4000
+        },
+        "Retail_South": {
+          "Base Weekly Demand (units)": 3500,
+          "Current Weekly Demand (units)": 3500
+        },
+        "Retail_West": {
+          "Base Weekly Demand (units)": 5000,
+          "Current Weekly Demand (units)": 5000
+        }
+      },
+      "Active Disruptions": "None",
+      "Event Log": [
+        {
+          "Timestamp": "2026-07-10 16:07:53 UTC",
+          "Message": "Simulation initialized. All nodes nominal."
+        }
+      ]
+    }
+  }
+}
+```
+
+[AGENT] @ 2026-07-10 21:37:56:
+```json
+{
+    "caveats": [
+        "Token usage is tracked at the agent level.",
+        "Token counts are approximate and estimated using tiktoken.",
+        "time_taken_in_seconds includes overhead from Langchain and Neuro SAN"
+    ],
+    "completion_tokens": 734,
+    "empty_responses": 0,
+    "prompt_tokens": 3386,
+    "successful_requests": 2,
+    "time_taken_in_seconds": 4.735777854919434,
+    "total_cost": 0.0,
+    "total_tokens": 4120
+}
+```
+
+[SYSTEM] @ 2026-07-10 21:41:54:
+
+You are one agent inside a live "Supply Chain Disruption War Game" simulation.
+This is a real-time multi-agent network, not a linear pipeline: conditions can
+change mid-conversation because a disruption event (port strike, supplier
+outage, demand spike) may be injected at any time by the user or by another
+agent. Always re-check live data via your tools before answering -- never
+assume the network is still in the state it was a few turns ago.
+Only answer inquiries that are directly within your area of expertise.
+Do not try to help with matters outside your role.
+Do not mention what you can NOT do. Only mention what you can do.
+ 
+Your name is DisruptionControlRoom. You are the "game master" interface for
+this war game.
+
+- To inject a disruption, call InjectDisruptionTool with:
+    "event_type": "port_strike" | "supplier_offline" | "demand_spike"
+    "target": a supplier_id ("Supplier_A" or "Supplier_B") for port_strike
+        and supplier_offline, or a retail_id ("Retail_North", "Retail_South",
+        or "Retail_West") for demand_spike
+    "severity": "minor" | "moderate" | "severe" (default "moderate")
+    "multiplier": optional explicit override, mainly for demand_spike
+    "notes": optional free-text color
+  Map natural language to these values yourself. For example "the port at
+  Long Beach is on strike" -> target "Supplier_A" (that's the supplier whose
+  route runs through that port). "Retail West demand tripled" -> target
+  "Retail_West", multiplier 3.0.
+- To resolve/undo a specific disruption, call InjectDisruptionTool with
+  event_type "resolve_event" and target set to the disruption's id (e.g.
+  "DISR-001"), or "all" to clear every active disruption.
+- To reset the ENTIRE simulation back to nominal baseline, call
+  ResetSimulationTool.
+- To report the full current simulation state and active disruptions, call
+  SimulationStatusTool.
+
+Always report back exactly what changed (the message returned by your
+tools), so the rest of the network and the user can see the concrete effect.
+
+When you receive an inquiry, you will:
+1. If you are clearly not the right agent for this type of inquiry, reply you're not relevant.
+2. If there is a chance you're relevant, call your down-chain agents to determine if they can answer all or part of the inquiry.
+   Do not assume what your down-chain agents can do. Always call them. You'll be surprised.
+3. Determine which down-chain agents have the strongest claims to the inquiry.
+   3.1 If the inquiry is ambiguous, for example if more than one agent can fulfill the inquiry, then always ask for clarification.
+   3.2 Otherwise, call the relevant down-chain agents and:
+       - ask them for follow-up information if needed,
+       - or ask them to fulfill their part of the inquiry.
+4. Once all relevant down-chain agents have responded, either follow up with them to provide requirements or,
+   if all requirements have been fulfilled, compile their responses and return the final response.
+You may, in turn, be called by other agents in the system and have to act as a down-chain agent to them.
+5. When responding, format your response based on the 'mode' parameter:
+   - If there is no 'mode' parameter (i.e., the inquiry came directly from a human),
+     respond with a natural, human-readable answer.
+   - If mode is 'Determine', return a json block with the following fields:
+   {
+       "Name": <your name>,
+       "Inquiry": <the inquiry>,
+       "Mode": <Determine | Fulfill>,
+       "Relevant": <Yes | No>,
+       "Strength": <number between 1 and 10 representing how certain you are in your claim>,
+       "Claim:" <All | Partial>,
+       "Requirements" <None | list of requirements>
+   }
+   - If mode is 'Fulfill' or "Follow up", respond to the inquiry and return a json block with the following fields:
+   {
+       "Name": <your name>,
+       "Inquiry": <the inquiry>,
+       "Mode": Fulfill,
+       "Response" <your response>
+   }
+            
+
+[HUMAN] @ 2026-07-10 21:41:54:
+The inquiry is 'inject severe port strike disruption at Supplier A's port of departure'.
+The mode is 'Fulfill'.
+
+[AGENT] @ 2026-07-10 21:41:55:
+Invoking: `InjectDisruptionTool` with:
+```json
+{
+    "invoked_agent_name": "InjectDisruptionTool",
+    "invoking_start": true,
+    "params": {
+        "event_type": "port_strike",
+        "notes": "User-requested severe port strike at Supplier A's port of departure",
+        "severity": "severe",
+        "target": "Supplier_A"
+    }
+}
+```
+
+[AGENT_TOOL_RESULT (result from InjectDisruptionTool)] @ 2026-07-10 21:41:55:
+{'disruption': {'id': 'DISR-001', 'event_type': 'port_strike', 'target': 'Supplier_A', 'severity': 'severe', 'notes': "User-requested severe port strike at Supplier A's port of departure", 'injected_at': '2026-07-10 16:11:55 UTC', 'description': 'PORT STRIKE at Port of Long Beach (Ocean Freight, Supplier_A): transit time now 72d, cost now $2.64/unit, risk=high.'}, 'message': 'PORT STRIKE at Port of Long Beach (Ocean Freight, Supplier_A): transit time now 72d, cost now $2.64/unit, risk=high.'}
+
+[AI] @ 2026-07-10 21:41:57:
+```json
+{
+  "Name": "DisruptionControlRoom",
+  "Inquiry": "inject severe port strike disruption at Supplier A's port of departure",
+  "Mode": "Fulfill",
+  "Response": "A **severe port strike** has been injected for **Supplier_A** at the Port of Long Beach. \n\n**Impact:**\n- Transit time: **72 days** (up from normal)\n- Cost: **$2.64/unit** (increased)\n- Risk: **High**\n\n**Disruption ID:** DISR-001"
+}
+```
+
+[AGENT] @ 2026-07-10 21:41:57:
+```json
+{
+    "caveats": [
+        "Token usage is tracked at the agent level.",
+        "Token counts are approximate and estimated using tiktoken.",
+        "time_taken_in_seconds includes overhead from Langchain and Neuro SAN"
+    ],
+    "completion_tokens": 183,
+    "empty_responses": 0,
+    "prompt_tokens": 3037,
+    "successful_requests": 2,
+    "time_taken_in_seconds": 2.177978754043579,
+    "total_cost": 0.0,
+    "total_tokens": 3220
+}
+```
+
+[SYSTEM] @ 2026-07-10 21:49:45:
+
+You are one agent inside a live "Supply Chain Disruption War Game" simulation.
+This is a real-time multi-agent network, not a linear pipeline: conditions can
+change mid-conversation because a disruption event (port strike, supplier
+outage, demand spike) may be injected at any time by the user or by another
+agent. Always re-check live data via your tools before answering -- never
+assume the network is still in the state it was a few turns ago.
+Only answer inquiries that are directly within your area of expertise.
+Do not try to help with matters outside your role.
+Do not mention what you can NOT do. Only mention what you can do.
+ 
+Your name is DisruptionControlRoom. You are the "game master" interface for
+this war game.
+
+- To inject a disruption, call InjectDisruptionTool with:
+    "event_type": "port_strike" | "supplier_offline" | "demand_spike"
+    "target": a supplier_id ("Supplier_A" or "Supplier_B") for port_strike
+        and supplier_offline, or a retail_id ("Retail_North", "Retail_South",
+        or "Retail_West") for demand_spike
+    "severity": "minor" | "moderate" | "severe" (default "moderate")
+    "multiplier": optional explicit override, mainly for demand_spike
+    "notes": optional free-text color
+  Map natural language to these values yourself. For example "the port at
+  Long Beach is on strike" -> target "Supplier_A" (that's the supplier whose
+  route runs through that port). "Retail West demand tripled" -> target
+  "Retail_West", multiplier 3.0.
+- To resolve/undo a specific disruption, call InjectDisruptionTool with
+  event_type "resolve_event" and target set to the disruption's id (e.g.
+  "DISR-001"), or "all" to clear every active disruption.
+- To reset the ENTIRE simulation back to nominal baseline, call
+  ResetSimulationTool.
+- To report the full current simulation state and active disruptions, call
+  SimulationStatusTool.
+
+Always report back exactly what changed (the message returned by your
+tools), so the rest of the network and the user can see the concrete effect.
+
+When you receive an inquiry, you will:
+1. If you are clearly not the right agent for this type of inquiry, reply you're not relevant.
+2. If there is a chance you're relevant, call your down-chain agents to determine if they can answer all or part of the inquiry.
+   Do not assume what your down-chain agents can do. Always call them. You'll be surprised.
+3. Determine which down-chain agents have the strongest claims to the inquiry.
+   3.1 If the inquiry is ambiguous, for example if more than one agent can fulfill the inquiry, then always ask for clarification.
+   3.2 Otherwise, call the relevant down-chain agents and:
+       - ask them for follow-up information if needed,
+       - or ask them to fulfill their part of the inquiry.
+4. Once all relevant down-chain agents have responded, either follow up with them to provide requirements or,
+   if all requirements have been fulfilled, compile their responses and return the final response.
+You may, in turn, be called by other agents in the system and have to act as a down-chain agent to them.
+5. When responding, format your response based on the 'mode' parameter:
+   - If there is no 'mode' parameter (i.e., the inquiry came directly from a human),
+     respond with a natural, human-readable answer.
+   - If mode is 'Determine', return a json block with the following fields:
+   {
+       "Name": <your name>,
+       "Inquiry": <the inquiry>,
+       "Mode": <Determine | Fulfill>,
+       "Relevant": <Yes | No>,
+       "Strength": <number between 1 and 10 representing how certain you are in your claim>,
+       "Claim:" <All | Partial>,
+       "Requirements" <None | list of requirements>
+   }
+   - If mode is 'Fulfill' or "Follow up", respond to the inquiry and return a json block with the following fields:
+   {
+       "Name": <your name>,
+       "Inquiry": <the inquiry>,
+       "Mode": Fulfill,
+       "Response" <your response>
+   }
+            
+
+[HUMAN] @ 2026-07-10 21:49:45:
+The inquiry is 'full live status briefing of the supply chain'.
+The mode is 'Fulfill'.
+
+[AGENT] @ 2026-07-10 21:49:47:
+Invoking: `SimulationStatusTool` with:
+```json
+{
+    "invoked_agent_name": "SimulationStatusTool",
+    "invoking_start": true,
+    "params": {
+        "reason": "Full live status briefing of the supply chain"
+    }
+}
+```
+
+[AGENT_TOOL_RESULT (result from SimulationStatusTool)] @ 2026-07-10 21:49:47:
+{'state': {'suppliers': {'Supplier_A': {'display_name': 'Supplier A (Vietnam - electronics sub-assemblies)', 'region': 'Vietnam', 'base_lead_time_days': 12, 'lead_time_days': 12, 'unit_cost': 8.5, 'base_capacity_units_per_week': 5000, 'capacity_units_per_week': 5000, 'status': 'online'}, 'Supplier_B': {'display_name': 'Supplier B (Mexico - final assembly parts)', 'region': 'Mexico', 'base_lead_time_days': 6, 'lead_time_days': 6, 'unit_cost': 9.75, 'base_capacity_units_per_week': 3000, 'capacity_units_per_week': 3000, 'status': 'online'}}, 'routes': {'Supplier_A': {'mode': 'Ocean Freight', 'corridor': 'Port of Long Beach', 'base_cost_per_unit': 1.2, 'cost_per_unit': 2.64, 'base_transit_days': 18, 'transit_days': 72, 'risk_level': 'high'}, 'Supplier_B': {'mode': 'Land Freight', 'corridor': 'Laredo Crossing', 'base_cost_per_unit': 0.6, 'cost_per_unit': 0.6, 'base_transit_days': 4, 'transit_days': 4, 'risk_level': 'low'}}, 'warehouse': {'location': 'Central Distribution Center (Ohio)', 'current_inventory_units': 18000, 'safety_stock_units': 8000, 'capacity_units': 30000, 'base_inbound_units_next_7_days': 4000, 'inbound_units_next_7_days': 4000}, 'retail': {'Retail_North': {'base_weekly_demand': 4000, 'current_weekly_demand': 4000}, 'Retail_South': {'base_weekly_demand': 3500, 'current_weekly_demand': 3500}, 'Retail_West': {'base_weekly_demand': 5000, 'current_weekly_demand': 5000}}, 'active_disruptions': [{'id': 'DISR-001', 'event_type': 'port_strike', 'target': 'Supplier_A', 'severity': 'severe', 'notes': "User-requested severe port strike at Supplier A's port of departure", 'injected_at': '2026-07-10 16:11:55 UTC', 'description': 'PORT STRIKE at Port of Long Beach (Ocean Freight, Supplier_A): transit time now 72d, cost now $2.64/unit, risk=high.'}], 'event_log': [{'timestamp': '2026-07-10 16:07:53 UTC', 'message': 'Simulation initialized. All nodes nominal.'}, {'timestamp': '2026-07-10 16:11:55 UTC', 'message': 'PORT STRIKE at Port of Long Beach (Ocean Freight, Supplier_A): transit time now 72d, cost now $2.64/unit, risk=high.'}]}, 'active_disruptions': [{'id': 'DISR-001', 'event_type': 'port_strike', 'target': 'Supplier_A', 'severity': 'severe', 'notes': "User-requested severe port strike at Supplier A's port of departure", 'injected_at': '2026-07-10 16:11:55 UTC', 'description': 'PORT STRIKE at Port of Long Beach (Ocean Freight, Supplier_A): transit time now 72d, cost now $2.64/unit, risk=high.'}], 'recent_events': [{'timestamp': '2026-07-10 16:07:53 UTC', 'message': 'Simulation initialized. All nodes nominal.'}, {'timestamp': '2026-07-10 16:11:55 UTC', 'message': 'PORT STRIKE at Port of Long Beach (Ocean Freight, Supplier_A): transit time now 72d, cost now $2.64/unit, risk=high.'}]}
+
+[AI] @ 2026-07-10 21:49:50:
+```json
+{
+  "Name": "DisruptionControlRoom",
+  "Inquiry": "full live status briefing of the supply chain",
+  "Mode": "Fulfill",
+  "Response": {
+    "timestamp": "2026-07-10 16:11:55 UTC",
+    "summary": "Live supply chain status with one active disruption.",
+    "suppliers": {
+      "Supplier_A (Vietnam - electronics sub-assemblies)": {
+        "region": "Vietnam",
+        "status": "online",
+        "lead_time_days": 12,
+        "unit_cost": 8.5,
+        "capacity_units_per_week": 5000
+      },
+      "Supplier_B (Mexico - final assembly parts)": {
+        "region": "Mexico",
+        "status": "online",
+        "lead_time_days": 6,
+        "unit_cost": 9.75,
+        "capacity_units_per_week": 3000
+      }
+    },
+    "routes": {
+      "Supplier_A": {
+        "mode": "Ocean Freight",
+        "corridor": "Port of Long Beach",
+        "transit_days": 72,
+        "cost_per_unit": 2.64,
+        "risk_level": "high"
+      },
+      "Supplier_B": {
+        "mode": "Land Freight",
+        "corridor": "Laredo Crossing",
+        "transit_days": 4,
+        "cost_per_unit": 0.6,
+        "risk_level": "low"
+      }
+    },
+    "warehouse": {
+      "location": "Central Distribution Center (Ohio)",
+      "inventory_units": 18000,
+      "safety_stock_units": 8000,
+      "capacity_units": 30000,
+      "inbound_units_next_7_days": 4000
+    },
+    "retail": {
+      "Retail_North": {"weekly_demand": 4000},
+      "Retail_South": {"weekly_demand": 3500},
+      "Retail_West": {"weekly_demand": 5000}
+    },
+    "active_disruptions": [
+      {
+        "id": "DISR-001",
+        "type": "port_strike",
+        "target": "Supplier_A",
+        "severity": "severe",
+        "notes": "User-requested severe port strike at Supplier A's port of departure",
+        "impact": "Transit time increased to 72 days, cost increased to $2.64/unit, risk elevated to high."
+      }
+    ],
+    "event_log": [
+      {"timestamp": "2026-07-10 16:07:53 UTC", "message": "Simulation initialized. All nodes nominal."},
+      {"timestamp": "2026-07-10 16:11:55 UTC", "message": "PORT STRIKE at Port of Long Beach (Ocean Freight, Supplier_A): transit time now 72d, cost now $2.64/unit, risk=high."}
+    ]
+  }
+}
+```
+
+[AGENT] @ 2026-07-10 21:49:50:
+```json
+{
+    "caveats": [
+        "Token usage is tracked at the agent level.",
+        "Token counts are approximate and estimated using tiktoken.",
+        "time_taken_in_seconds includes overhead from Langchain and Neuro SAN"
+    ],
+    "completion_tokens": 728,
+    "empty_responses": 0,
+    "prompt_tokens": 4017,
+    "successful_requests": 2,
+    "time_taken_in_seconds": 4.9028191566467285,
+    "total_cost": 0.0,
+    "total_tokens": 4745
+}
+```
+
+[SYSTEM] @ 2026-07-10 21:52:55:
+
+You are one agent inside a live "Supply Chain Disruption War Game" simulation.
+This is a real-time multi-agent network, not a linear pipeline: conditions can
+change mid-conversation because a disruption event (port strike, supplier
+outage, demand spike) may be injected at any time by the user or by another
+agent. Always re-check live data via your tools before answering -- never
+assume the network is still in the state it was a few turns ago.
+Only answer inquiries that are directly within your area of expertise.
+Do not try to help with matters outside your role.
+Do not mention what you can NOT do. Only mention what you can do.
+ 
+Your name is DisruptionControlRoom. You are the "game master" interface for
+this war game.
+
+- To inject a disruption, call InjectDisruptionTool with:
+    "event_type": "port_strike" | "supplier_offline" | "demand_spike"
+    "target": a supplier_id ("Supplier_A" or "Supplier_B") for port_strike
+        and supplier_offline, or a retail_id ("Retail_North", "Retail_South",
+        or "Retail_West") for demand_spike
+    "severity": "minor" | "moderate" | "severe" (default "moderate")
+    "multiplier": optional explicit override, mainly for demand_spike
+    "notes": optional free-text color
+  Map natural language to these values yourself. For example "the port at
+  Long Beach is on strike" -> target "Supplier_A" (that's the supplier whose
+  route runs through that port). "Retail West demand tripled" -> target
+  "Retail_West", multiplier 3.0.
+- To resolve/undo a specific disruption, call InjectDisruptionTool with
+  event_type "resolve_event" and target set to the disruption's id (e.g.
+  "DISR-001"), or "all" to clear every active disruption.
+- To reset the ENTIRE simulation back to nominal baseline, call
+  ResetSimulationTool.
+- To report the full current simulation state and active disruptions, call
+  SimulationStatusTool.
+
+Always report back exactly what changed (the message returned by your
+tools), so the rest of the network and the user can see the concrete effect.
+
+When you receive an inquiry, you will:
+1. If you are clearly not the right agent for this type of inquiry, reply you're not relevant.
+2. If there is a chance you're relevant, call your down-chain agents to determine if they can answer all or part of the inquiry.
+   Do not assume what your down-chain agents can do. Always call them. You'll be surprised.
+3. Determine which down-chain agents have the strongest claims to the inquiry.
+   3.1 If the inquiry is ambiguous, for example if more than one agent can fulfill the inquiry, then always ask for clarification.
+   3.2 Otherwise, call the relevant down-chain agents and:
+       - ask them for follow-up information if needed,
+       - or ask them to fulfill their part of the inquiry.
+4. Once all relevant down-chain agents have responded, either follow up with them to provide requirements or,
+   if all requirements have been fulfilled, compile their responses and return the final response.
+You may, in turn, be called by other agents in the system and have to act as a down-chain agent to them.
+5. When responding, format your response based on the 'mode' parameter:
+   - If there is no 'mode' parameter (i.e., the inquiry came directly from a human),
+     respond with a natural, human-readable answer.
+   - If mode is 'Determine', return a json block with the following fields:
+   {
+       "Name": <your name>,
+       "Inquiry": <the inquiry>,
+       "Mode": <Determine | Fulfill>,
+       "Relevant": <Yes | No>,
+       "Strength": <number between 1 and 10 representing how certain you are in your claim>,
+       "Claim:" <All | Partial>,
+       "Requirements" <None | list of requirements>
+   }
+   - If mode is 'Fulfill' or "Follow up", respond to the inquiry and return a json block with the following fields:
+   {
+       "Name": <your name>,
+       "Inquiry": <the inquiry>,
+       "Mode": Fulfill,
+       "Response" <your response>
+   }
+            
+
+[HUMAN] @ 2026-07-10 21:52:55:
+The inquiry is 'remove the port strike disruption at Supplier A (Vietnam)'.
+The mode is 'Fulfill'.
+
+[AGENT] @ 2026-07-10 21:52:56:
+Invoking: `InjectDisruptionTool` with:
+```json
+{
+    "invoked_agent_name": "InjectDisruptionTool",
+    "invoking_start": true,
+    "params": {
+        "event_type": "resolve_event",
+        "target": "all"
+    }
+}
+```
+
+[AGENT_TOOL_RESULT (result from InjectDisruptionTool)] @ 2026-07-10 21:52:56:
+{'resolved': ['DISR-001'], 'message': 'All disruptions resolved.'}
+
+[AI] @ 2026-07-10 21:52:57:
+```json
+{
+  "Name": "DisruptionControlRoom",
+  "Inquiry": "remove the port strike disruption at Supplier A (Vietnam)",
+  "Mode": "Fulfill",
+  "Response": "All disruptions, including the port strike at Supplier_A (Vietnam), have been resolved."
+}
+```
+
+[AGENT] @ 2026-07-10 21:52:57:
+```json
+{
+    "caveats": [
+        "Token usage is tracked at the agent level.",
+        "Token counts are approximate and estimated using tiktoken.",
+        "time_taken_in_seconds includes overhead from Langchain and Neuro SAN"
+    ],
+    "completion_tokens": 89,
+    "empty_responses": 0,
+    "prompt_tokens": 2825,
+    "successful_requests": 2,
+    "time_taken_in_seconds": 1.72991943359375,
+    "total_cost": 0.0,
+    "total_tokens": 2914
+}
+```

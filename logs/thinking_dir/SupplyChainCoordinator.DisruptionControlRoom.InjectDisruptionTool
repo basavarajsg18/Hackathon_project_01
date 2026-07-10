@@ -1,0 +1,97 @@
+Agent: SupplyChainCoordinator.DisruptionControlRoom.InjectDisruptionTool
+
+[AGENT] @ 2026-07-10 21:41:55:
+Received arguments:
+```json
+{
+    "tool_args": {
+        "event_type": "port_strike",
+        "multiplier": null,
+        "notes": "User-requested severe port strike at Supplier A's port of departure",
+        "origin": [
+            {
+                "instantiation_index": 1,
+                "tool": "SupplyChainCoordinator"
+            },
+            {
+                "instantiation_index": 1,
+                "tool": "DisruptionControlRoom"
+            },
+            {
+                "instantiation_index": 1,
+                "tool": "InjectDisruptionTool"
+            }
+        ],
+        "origin_str": "SupplyChainCoordinator.DisruptionControlRoom.InjectDisruptionTool",
+        "severity": "severe",
+        "target": "Supplier_A"
+    },
+    "tool_start": true
+}
+```
+
+[AGENT] @ 2026-07-10 21:41:55:
+Got result:
+```json
+{
+    "tool_end": true,
+    "tool_error": false,
+    "tool_output": {
+        "disruption": {
+            "description": "PORT STRIKE at Port of Long Beach (Ocean Freight, Supplier_A): transit time now 72d, cost now $2.64/unit, risk=high.",
+            "event_type": "port_strike",
+            "id": "DISR-001",
+            "injected_at": "2026-07-10 16:11:55 UTC",
+            "notes": "User-requested severe port strike at Supplier A's port of departure",
+            "severity": "severe",
+            "target": "Supplier_A"
+        },
+        "message": "PORT STRIKE at Port of Long Beach (Ocean Freight, Supplier_A): transit time now 72d, cost now $2.64/unit, risk=high."
+    }
+}
+```
+
+[AGENT] @ 2026-07-10 21:52:56:
+Received arguments:
+```json
+{
+    "tool_args": {
+        "event_type": "resolve_event",
+        "multiplier": null,
+        "notes": null,
+        "origin": [
+            {
+                "instantiation_index": 1,
+                "tool": "SupplyChainCoordinator"
+            },
+            {
+                "instantiation_index": 1,
+                "tool": "DisruptionControlRoom"
+            },
+            {
+                "instantiation_index": 1,
+                "tool": "InjectDisruptionTool"
+            }
+        ],
+        "origin_str": "SupplyChainCoordinator.DisruptionControlRoom.InjectDisruptionTool",
+        "severity": null,
+        "target": "all"
+    },
+    "tool_start": true
+}
+```
+
+[AGENT] @ 2026-07-10 21:52:56:
+Got result:
+```json
+{
+    "tool_end": true,
+    "tool_error": false,
+    "tool_output": {
+        "message": "All disruptions resolved.",
+        "resolved": [
+            "DISR-001"
+        ]
+    }
+}
+```

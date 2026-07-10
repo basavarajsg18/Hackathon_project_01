@@ -1,0 +1,494 @@
+Loading plugin: ProcessLogBridgePlugin from module: neuro_san_studio.plugins.log_bridge.process_log_bridge_plugin
+Loaded plugin: ProcessLogBridgePlugin Plugin
+Initializing plugin: ProcessLogBridgePlugin Plugin
+[ProcessLogBridgePlugin] Initializing (PID=36164)
+[ProcessLogBridgePlugin] Initialized (PID=36164)
+Validating supply_chain_war_game agent network...
+Reading C:\Users\basav\Desktop\final_pro\.venv\Lib\site-packages\neuro_san\deploy\logging.hocon
+{"message": "Using Authorizer: neuro_san.internals.authorization.null.always_yes_authorizer.AlwaysYesAuthorizer", "user_id": "None", "Timestamp": "2026-07-10T21:37:28.826483", "source": "HttpServer", "message_type": "Other", "request_id": "None"}
+>>>>>>>>>>>> Enabling MCP service...
+{"message": "Added agent supply_chain_war_game to allowed http service list", "user_id": "None", "Timestamp": "2026-07-10T21:37:28.830488", "source": "HttpServer", "message_type": "Other", "request_id": "None"}
+{"message": "ADDED network for agent supply_chain_war_game : 2613012352320", "user_id": "None", "Timestamp": "2026-07-10T21:37:28.830488", "source": "HttpServer", "message_type": "Other", "request_id": "None"}
+{"message": "HTTP server is running 1 instances on port 8080 with backlog 128", "user_id": "None", "Timestamp": "2026-07-10T21:37:28.842418", "source": "HttpServer", "message_type": "Other", "request_id": "None"}
+{"message": "HTTP server idle connections timeout: 3600 seconds", "user_id": "None", "Timestamp": "2026-07-10T21:37:28.842418", "source": "HttpServer", "message_type": "Other", "request_id": "None"}
+{"message": "HTTP server is shutting down after 1095645 requests", "user_id": "None", "Timestamp": "2026-07-10T21:37:28.842418", "source": "HttpServer", "message_type": "Other", "request_id": "None"}
+{"message": "MCP server is running protocol 2025-06-18", "user_id": "None", "Timestamp": "2026-07-10T21:37:28.842418", "source": "HttpServer", "message_type": "Other", "request_id": "None"}
+{"message": "Starting StorageWatcher with 5 seconds period", "user_id": "None", "Timestamp": "2026-07-10T21:37:28.842418", "source": "HttpServer", "message_type": "Other", "request_id": "None"}
+{"message": "Starting RegistryStorageUpdater for ['C:\\Users\\basav\\Desktop\\final_pro\\registries\\manifest.hocon'] with 5 seconds period", "user_id": "None", "Timestamp": "2026-07-10T21:37:28.842418", "source": "HttpServer", "message_type": "Other", "request_id": "None"}
+{"message": "Registry polling watchdog started on: C:\Users\basav\Desktop\final_pro\registries for manifest ['C:\\Users\\basav\\Desktop\\final_pro\\registries\\manifest.hocon'] with polling every 1 sec", "user_id": "None", "Timestamp": "2026-07-10T21:37:28.845419", "source": "HttpServer", "message_type": "Other", "request_id": "None"}
+{"message": "Starting TempNetworkStorageUpdater", "user_id": "None", "Timestamp": "2026-07-10T21:37:28.846470", "source": "HttpServer", "message_type": "Other", "request_id": "None"}
+{"message": "Starting EventWorkMonitor with 0.500000 seconds period", "user_id": "None", "Timestamp": "2026-07-10T21:37:28.849530", "source": "HttpServer", "message_type": "Other", "request_id": "None"}
+{"message": "Waiting for new queues to be added for processing", "user_id": "None", "Timestamp": "2026-07-10T21:37:28.849530", "source": "HttpServer", "message_type": "Other", "request_id": "None"}
+{"message": "Starting PeriodicEventInitiator with 1.000000 seconds period", "user_id": "None", "Timestamp": "2026-07-10T21:37:28.850531", "source": "HttpServer", "message_type": "Other", "request_id": "None"}
+{"message": "Found 0 periodic agent interactions", "user_id": "None", "Timestamp": "2026-07-10T21:37:28.853531", "source": "HttpServer", "message_type": "Other", "request_id": "None"}
+{"message": "Start supply_chain_war_game/connectivity", "user_id": "None", "Timestamp": "2026-07-10T21:37:41.916868", "source": "HttpServer", "message_type": "Other", "request_id": "request-1"}
+{"message": "Received a supply_chain_war_game.Connectivity request for connectivity request", "user_id": "None", "Timestamp": "2026-07-10T21:37:41.917868", "source": "HttpServer", "message_type": "Other", "request_id": "request-1"}
+{"message": "Agent network 'supply_chain_war_game' (ID: 2613012352320) used for operation: connectivity", "user_id": "None", "Timestamp": "2026-07-10T21:37:41.917868", "source": "HttpServer", "message_type": "Other", "request_id": "None"}
+{"message": "Done with supply_chain_war_game.Connectivity request for connectivity request", "user_id": "None", "Timestamp": "2026-07-10T21:37:42.124975", "source": "HttpServer", "message_type": "Other", "request_id": "request-1"}
+{"message": "200 GET /api/v1/supply_chain_war_game/connectivity (::1) 2808.10ms", "user_id": "None", "Timestamp": "2026-07-10T21:37:42.125973", "source": "HttpServer", "message_type": "Other", "request_id": "request-1"}
+{"message": "Finish supply_chain_war_game/connectivity", "user_id": "None", "Timestamp": "2026-07-10T21:37:42.125973", "source": "HttpServer", "message_type": "Other", "request_id": "request-1"}
+{"message": "Start supply_chain_war_game/connectivity", "user_id": "None", "Timestamp": "2026-07-10T21:37:44.646273", "source": "HttpServer", "message_type": "Other", "request_id": "request-2"}
+{"message": "Received a supply_chain_war_game.Connectivity request for connectivity request", "user_id": "None", "Timestamp": "2026-07-10T21:37:44.646273", "source": "HttpServer", "message_type": "Other", "request_id": "request-2"}
+{"message": "Agent network 'supply_chain_war_game' (ID: 2613012352320) used for operation: connectivity", "user_id": "None", "Timestamp": "2026-07-10T21:37:44.646273", "source": "HttpServer", "message_type": "Other", "request_id": "None"}
+{"message": "Done with supply_chain_war_game.Connectivity request for connectivity request", "user_id": "None", "Timestamp": "2026-07-10T21:37:44.880466", "source": "HttpServer", "message_type": "Other", "request_id": "request-2"}
+{"message": "200 GET /api/v1/supply_chain_war_game/connectivity (::1) 238.19ms", "user_id": "None", "Timestamp": "2026-07-10T21:37:44.881466", "source": "HttpServer", "message_type": "Other", "request_id": "request-2"}
+{"message": "Finish supply_chain_war_game/connectivity", "user_id": "None", "Timestamp": "2026-07-10T21:37:44.881466", "source": "HttpServer", "message_type": "Other", "request_id": "request-2"}
+{"message": "Start supply_chain_war_game/connectivity", "user_id": "None", "Timestamp": "2026-07-10T21:37:44.907906", "source": "HttpServer", "message_type": "Other", "request_id": "request-3"}
+{"message": "Received a supply_chain_war_game.Connectivity request for connectivity request", "user_id": "None", "Timestamp": "2026-07-10T21:37:44.907906", "source": "HttpServer", "message_type": "Other", "request_id": "request-3"}
+{"message": "Agent network 'supply_chain_war_game' (ID: 2613012352320) used for operation: connectivity", "user_id": "None", "Timestamp": "2026-07-10T21:37:44.908909", "source": "HttpServer", "message_type": "Other", "request_id": "None"}
+{"message": "Done with supply_chain_war_game.Connectivity request for connectivity request", "user_id": "None", "Timestamp": "2026-07-10T21:37:45.203645", "source": "HttpServer", "message_type": "Other", "request_id": "request-3"}
+{"message": "200 GET /api/v1/supply_chain_war_game/connectivity (::1) 300.03ms", "user_id": "None", "Timestamp": "2026-07-10T21:37:45.204938", "source": "HttpServer", "message_type": "Other", "request_id": "request-3"}
+{"message": "Finish supply_chain_war_game/connectivity", "user_id": "None", "Timestamp": "2026-07-10T21:37:45.204938", "source": "HttpServer", "message_type": "Other", "request_id": "request-3"}
+{"message": "Start /api/v1/list", "user_id": "None", "Timestamp": "2026-07-10T21:37:45.226625", "source": "HttpServer", "message_type": "Other", "request_id": "request-4"}
+{"message": "200 GET /api/v1/list (::1) 4.00ms", "user_id": "None", "Timestamp": "2026-07-10T21:37:45.227624", "source": "HttpServer", "message_type": "Other", "request_id": "request-4"}
+{"message": "Finish /api/v1/list", "user_id": "None", "Timestamp": "2026-07-10T21:37:45.227624", "source": "HttpServer", "message_type": "Other", "request_id": "request-4"}
+{"message": "Start supply_chain_war_game/streaming_chat", "user_id": "None", "Timestamp": "2026-07-10T21:37:48.394189", "source": "HttpServer", "message_type": "Other", "request_id": "request-5"}
+{"message": "Received a supply_chain_war_game.StreamingChat request for 'Give me a full status briefing on the supply chain.'", "user_id": "None", "Timestamp": "2026-07-10T21:37:48.395604", "source": "HttpServer", "message_type": "Other", "request_id": "request-5"}
+{"message": "Agent network 'supply_chain_war_game' (ID: 2613012352320) used for operation: streaming_chat", "user_id": "None", "Timestamp": "2026-07-10T21:37:48.398675", "source": "HttpServer", "message_type": "Other", "request_id": "None"}
+{"message": "Calling class coded_tools.supply_chain_war_game.logistics.RouteOptimizer", "user_id": "None", "Timestamp": "2026-07-10T21:37:53.055319", "source": "HttpServer", "message_type": "Other", "request_id": "request-5"}
+{"message": "Calling class coded_tools.supply_chain_war_game.warehouse.WarehouseInventoryChecker", "user_id": "None", "Timestamp": "2026-07-10T21:37:53.118856", "source": "HttpServer", "message_type": "Other", "request_id": "request-5"}
+{"message": "Calling class coded_tools.supply_chain_war_game.demand_forecast.DemandForecastAPI", "user_id": "None", "Timestamp": "2026-07-10T21:37:53.172405", "source": "HttpServer", "message_type": "Other", "request_id": "request-5"}
+{"message": "Calling class coded_tools.supply_chain_war_game.disruption_control.GetSimulationStatus", "user_id": "None", "Timestamp": "2026-07-10T21:37:53.217916", "source": "HttpServer", "message_type": "Other", "request_id": "request-5"}
+{"message": "Calling class coded_tools.supply_chain_war_game.supplier_status.SupplierAStatusAPI", "user_id": "None", "Timestamp": "2026-07-10T21:37:54.028303", "source": "HttpServer", "message_type": "Other", "request_id": "request-5"}
+{"message": "Calling class coded_tools.supply_chain_war_game.supplier_status.SupplierBStatusAPI", "user_id": "None", "Timestamp": "2026-07-10T21:37:54.168516", "source": "HttpServer", "message_type": "Other", "request_id": "request-5"}
+{"message": "Request reporting: {
+    "token_accounting": {
+        "total_tokens": 47845,
+        "prompt_tokens": 40866,
+        "completion_tokens": 6979,
+        "successful_requests": 34,
+        "empty_responses": 0,
+        "total_cost": 0.0,
+        "time_taken_in_seconds": 13.51557993888855,
+        "caveats": [
+            "External agent token usage is not included.",
+            "Token counts are approximate and estimated using tiktoken.",
+            "time_taken_in_seconds includes overhead from Langchain and Neuro SAN"
+        ],
+        "models": {
+            "ChatMistralAI": {
+                "mistral-small-latest": {
+                    "total_tokens": 47845,
+                    "prompt_tokens": 40866,
+                    "completion_tokens": 6979,
+                    "successful_requests": 34,
+                    "empty_responses": 0,
+                    "total_cost": 0.0,
+                    "time_taken_in_seconds": 45.545159101486206
+                }
+            }
+        }
+    }
+}", "user_id": "None", "Timestamp": "2026-07-10T21:38:03.630085", "source": "HttpServer", "message_type": "Other", "request_id": "request-5"}
+{"message": "Done with supply_chain_war_game.StreamingChat request for 'Give me a full status briefing on the supply chain.'", "user_id": "None", "Timestamp": "2026-07-10T21:38:03.631085", "source": "HttpServer", "message_type": "Other", "request_id": "request-5"}
+{"message": "200 POST /api/v1/supply_chain_war_game/streaming_chat (::1) 15237.90ms", "user_id": "None", "Timestamp": "2026-07-10T21:38:03.631085", "source": "HttpServer", "message_type": "Other", "request_id": "request-5"}
+{"message": "Finish supply_chain_war_game/streaming_chat", "user_id": "None", "Timestamp": "2026-07-10T21:38:03.631085", "source": "HttpServer", "message_type": "Other", "request_id": "request-5"}
+{"message": "Stats: {'NumProcessing': 0, 'Total': 5, 'supply_chain_war_game/connectivity': 3, '/api/v1/list': 1, 'supply_chain_war_game/streaming_chat': 1}", "user_id": "None", "Timestamp": "2026-07-10T21:38:03.632085", "source": "HttpServer", "message_type": "Other", "request_id": "request-5"}
+{"message": "Start supply_chain_war_game/streaming_chat", "user_id": "None", "Timestamp": "2026-07-10T21:41:53.714314", "source": "HttpServer", "message_type": "Other", "request_id": "request-6"}
+{"message": "Received a supply_chain_war_game.StreamingChat request for '"Port strike at Supplier A's port, severity severe."'", "user_id": "None", "Timestamp": "2026-07-10T21:41:53.715417", "source": "HttpServer", "message_type": "Other", "request_id": "request-6"}
+{"message": "Agent network 'supply_chain_war_game' (ID: 2613012352320) used for operation: streaming_chat", "user_id": "None", "Timestamp": "2026-07-10T21:41:53.719733", "source": "HttpServer", "message_type": "Other", "request_id": "None"}
+{"message": "Calling class coded_tools.supply_chain_war_game.disruption_control.InjectDisruption", "user_id": "None", "Timestamp": "2026-07-10T21:41:55.767008", "source": "HttpServer", "message_type": "Other", "request_id": "request-6"}
+{"message": "Injecting disruption: port_strike on Supplier_A (severity=severe)", "user_id": "None", "Timestamp": "2026-07-10T21:41:55.768231", "source": "HttpServer", "message_type": "Other", "request_id": "request-6"}
+{"message": "Calling class coded_tools.supply_chain_war_game.logistics.RouteOptimizer", "user_id": "None", "Timestamp": "2026-07-10T21:41:59.463176", "source": "HttpServer", "message_type": "Other", "request_id": "request-6"}
+{"message": "Calling class coded_tools.supply_chain_war_game.warehouse.WarehouseInventoryChecker", "user_id": "None", "Timestamp": "2026-07-10T21:41:59.612068", "source": "HttpServer", "message_type": "Other", "request_id": "request-6"}
+{"message": "Calling class coded_tools.supply_chain_war_game.demand_forecast.DemandForecastAPI", "user_id": "None", "Timestamp": "2026-07-10T21:41:59.668526", "source": "HttpServer", "message_type": "Other", "request_id": "request-6"}
+{"message": "Calling class coded_tools.supply_chain_war_game.supplier_status.SupplierBStatusAPI", "user_id": "None", "Timestamp": "2026-07-10T21:42:00.444430", "source": "HttpServer", "message_type": "Other", "request_id": "request-6"}
+{"message": "Calling class coded_tools.supply_chain_war_game.supplier_status.SupplierAStatusAPI", "user_id": "None", "Timestamp": "2026-07-10T21:42:00.467944", "source": "HttpServer", "message_type": "Other", "request_id": "request-6"}
+{"message": "Request reporting: {
+    "token_accounting": {
+        "total_tokens": 56684,
+        "prompt_tokens": 50499,
+        "completion_tokens": 6185,
+        "successful_requests": 35,
+        "empty_responses": 0,
+        "total_cost": 0.0,
+        "time_taken_in_seconds": 20.32618236541748,
+        "caveats": [
+            "External agent token usage is not included.",
+            "Token counts are approximate and estimated using tiktoken.",
+            "time_taken_in_seconds includes overhead from Langchain and Neuro SAN"
+        ],
+        "models": {
+            "ChatMistralAI": {
+                "mistral-small-latest": {
+                    "total_tokens": 56684,
+                    "prompt_tokens": 50499,
+                    "completion_tokens": 6185,
+                    "successful_requests": 35,
+                    "empty_responses": 0,
+                    "total_cost": 0.0,
+                    "time_taken_in_seconds": 49.84205222129822
+                }
+            }
+        }
+    }
+}", "user_id": "None", "Timestamp": "2026-07-10T21:42:14.078832", "source": "HttpServer", "message_type": "Other", "request_id": "request-6"}
+{"message": "Done with supply_chain_war_game.StreamingChat request for '"Port strike at Supplier A's port, severity severe."'", "user_id": "None", "Timestamp": "2026-07-10T21:42:14.078832", "source": "HttpServer", "message_type": "Other", "request_id": "request-6"}
+{"message": "200 POST /api/v1/supply_chain_war_game/streaming_chat (::1) 20367.63ms", "user_id": "None", "Timestamp": "2026-07-10T21:42:14.078832", "source": "HttpServer", "message_type": "Other", "request_id": "request-6"}
+{"message": "Finish supply_chain_war_game/streaming_chat", "user_id": "None", "Timestamp": "2026-07-10T21:42:14.078832", "source": "HttpServer", "message_type": "Other", "request_id": "request-6"}
+{"message": "Stats: {'NumProcessing': 0, 'Total': 6, 'supply_chain_war_game/connectivity': 3, '/api/v1/list': 1, 'supply_chain_war_game/streaming_chat': 2}", "user_id": "None", "Timestamp": "2026-07-10T21:42:14.078832", "source": "HttpServer", "message_type": "Other", "request_id": "request-6"}
+{"message": "Start supply_chain_war_game/streaming_chat", "user_id": "None", "Timestamp": "2026-07-10T21:44:02.173859", "source": "HttpServer", "message_type": "Other", "request_id": "request-7"}
+{"message": "Received a supply_chain_war_game.StreamingChat request for '"Supplier B just went offline."'", "user_id": "None", "Timestamp": "2026-07-10T21:44:02.174860", "source": "HttpServer", "message_type": "Other", "request_id": "request-7"}
+{"message": "Agent network 'supply_chain_war_game' (ID: 2613012352320) used for operation: streaming_chat", "user_id": "None", "Timestamp": "2026-07-10T21:44:02.179860", "source": "HttpServer", "message_type": "Other", "request_id": "None"}
+{"message": "Request reporting: {
+    "token_accounting": {
+        "total_tokens": 11651,
+        "prompt_tokens": 7579,
+        "completion_tokens": 4072,
+        "successful_requests": 1,
+        "empty_responses": 0,
+        "total_cost": 0.0,
+        "time_taken_in_seconds": 23.273792505264282,
+        "caveats": [
+            "External agent token usage is not included.",
+            "Token counts are approximate and estimated using tiktoken.",
+            "time_taken_in_seconds includes overhead from Langchain and Neuro SAN"
+        ],
+        "models": {
+            "ChatMistralAI": {
+                "mistral-small-latest": {
+                    "total_tokens": 11651,
+                    "prompt_tokens": 7579,
+                    "completion_tokens": 4072,
+                    "successful_requests": 1,
+                    "empty_responses": 0,
+                    "total_cost": 0.0,
+                    "time_taken_in_seconds": 23.259838581085205
+                }
+            }
+        }
+    }
+}", "user_id": "None", "Timestamp": "2026-07-10T21:44:25.487515", "source": "HttpServer", "message_type": "Other", "request_id": "request-7"}
+{"message": "Done with supply_chain_war_game.StreamingChat request for '"Supplier B just went offline."'", "user_id": "None", "Timestamp": "2026-07-10T21:44:25.487515", "source": "HttpServer", "message_type": "Other", "request_id": "request-7"}
+{"message": "200 POST /api/v1/supply_chain_war_game/streaming_chat (::1) 23317.65ms", "user_id": "None", "Timestamp": "2026-07-10T21:44:25.488514", "source": "HttpServer", "message_type": "Other", "request_id": "request-7"}
+{"message": "Finish supply_chain_war_game/streaming_chat", "user_id": "None", "Timestamp": "2026-07-10T21:44:25.488514", "source": "HttpServer", "message_type": "Other", "request_id": "request-7"}
+{"message": "Stats: {'NumProcessing': 0, 'Total': 7, 'supply_chain_war_game/connectivity': 3, '/api/v1/list': 1, 'supply_chain_war_game/streaming_chat': 3}", "user_id": "None", "Timestamp": "2026-07-10T21:44:25.489513", "source": "HttpServer", "message_type": "Other", "request_id": "request-7"}
+{"message": "Start supply_chain_war_game/streaming_chat", "user_id": "None", "Timestamp": "2026-07-10T21:48:09.630985", "source": "HttpServer", "message_type": "Other", "request_id": "request-8"}
+{"message": "Received a supply_chain_war_game.StreamingChat request for 'The Supplier B outage is over.'", "user_id": "None", "Timestamp": "2026-07-10T21:48:09.632983", "source": "HttpServer", "message_type": "Other", "request_id": "request-8"}
+{"message": "Agent network 'supply_chain_war_game' (ID: 2613012352320) used for operation: streaming_chat", "user_id": "None", "Timestamp": "2026-07-10T21:48:09.635989", "source": "HttpServer", "message_type": "Other", "request_id": "None"}
+{"message": "Calling class coded_tools.supply_chain_war_game.logistics.RouteOptimizer", "user_id": "None", "Timestamp": "2026-07-10T21:48:12.601116", "source": "HttpServer", "message_type": "Other", "request_id": "request-8"}
+{"message": "Calling class coded_tools.supply_chain_war_game.warehouse.WarehouseInventoryChecker", "user_id": "None", "Timestamp": "2026-07-10T21:48:12.654839", "source": "HttpServer", "message_type": "Other", "request_id": "request-8"}
+{"message": "Calling class coded_tools.supply_chain_war_game.supplier_status.SupplierBStatusAPI", "user_id": "None", "Timestamp": "2026-07-10T21:48:13.623725", "source": "HttpServer", "message_type": "Other", "request_id": "request-8"}
+{"message": "Calling class coded_tools.supply_chain_war_game.supplier_status.SupplierAStatusAPI", "user_id": "None", "Timestamp": "2026-07-10T21:48:13.627990", "source": "HttpServer", "message_type": "Other", "request_id": "request-8"}
+{"message": "Request reporting: {
+    "token_accounting": {
+        "total_tokens": 52795,
+        "prompt_tokens": 48552,
+        "completion_tokens": 4243,
+        "successful_requests": 26,
+        "empty_responses": 0,
+        "total_cost": 0.0,
+        "time_taken_in_seconds": 14.68494701385498,
+        "caveats": [
+            "External agent token usage is not included.",
+            "Token counts are approximate and estimated using tiktoken.",
+            "time_taken_in_seconds includes overhead from Langchain and Neuro SAN"
+        ],
+        "models": {
+            "ChatMistralAI": {
+                "mistral-small-latest": {
+                    "total_tokens": 52795,
+                    "prompt_tokens": 48552,
+                    "completion_tokens": 4243,
+                    "successful_requests": 26,
+                    "empty_responses": 0,
+                    "total_cost": 0.0,
+                    "time_taken_in_seconds": 37.32581663131714
+                }
+            }
+        }
+    }
+}", "user_id": "None", "Timestamp": "2026-07-10T21:48:24.358429", "source": "HttpServer", "message_type": "Other", "request_id": "request-8"}
+{"message": "Done with supply_chain_war_game.StreamingChat request for 'The Supplier B outage is over.'", "user_id": "None", "Timestamp": "2026-07-10T21:48:24.359431", "source": "HttpServer", "message_type": "Other", "request_id": "request-8"}
+{"message": "200 POST /api/v1/supply_chain_war_game/streaming_chat (::1) 14731.94ms", "user_id": "None", "Timestamp": "2026-07-10T21:48:24.359431", "source": "HttpServer", "message_type": "Other", "request_id": "request-8"}
+{"message": "Finish supply_chain_war_game/streaming_chat", "user_id": "None", "Timestamp": "2026-07-10T21:48:24.359431", "source": "HttpServer", "message_type": "Other", "request_id": "request-8"}
+{"message": "Stats: {'NumProcessing': 0, 'Total': 8, 'supply_chain_war_game/connectivity': 3, '/api/v1/list': 1, 'supply_chain_war_game/streaming_chat': 4}", "user_id": "None", "Timestamp": "2026-07-10T21:48:24.360429", "source": "HttpServer", "message_type": "Other", "request_id": "request-8"}
+{"message": "Start supply_chain_war_game/streaming_chat", "user_id": "None", "Timestamp": "2026-07-10T21:49:00.501044", "source": "HttpServer", "message_type": "Other", "request_id": "request-9"}
+{"message": "Received a supply_chain_war_game.StreamingChat request for 'can i get 3000 units from supplier a'", "user_id": "None", "Timestamp": "2026-07-10T21:49:00.502046", "source": "HttpServer", "message_type": "Other", "request_id": "request-9"}
+{"message": "Agent network 'supply_chain_war_game' (ID: 2613012352320) used for operation: streaming_chat", "user_id": "None", "Timestamp": "2026-07-10T21:49:00.504475", "source": "HttpServer", "message_type": "Other", "request_id": "None"}
+{"message": "Request reporting: {
+    "token_accounting": {
+        "total_tokens": 13607,
+        "prompt_tokens": 13374,
+        "completion_tokens": 233,
+        "successful_requests": 1,
+        "empty_responses": 0,
+        "total_cost": 0.0,
+        "time_taken_in_seconds": 2.4871482849121094,
+        "caveats": [
+            "External agent token usage is not included.",
+            "Token counts are approximate and estimated using tiktoken.",
+            "time_taken_in_seconds includes overhead from Langchain and Neuro SAN"
+        ],
+        "models": {
+            "ChatMistralAI": {
+                "mistral-small-latest": {
+                    "total_tokens": 13607,
+                    "prompt_tokens": 13374,
+                    "completion_tokens": 233,
+                    "successful_requests": 1,
+                    "empty_responses": 0,
+                    "total_cost": 0.0,
+                    "time_taken_in_seconds": 2.4718375205993652
+                }
+            }
+        }
+    }
+}", "user_id": "None", "Timestamp": "2026-07-10T21:49:03.030460", "source": "HttpServer", "message_type": "Other", "request_id": "request-9"}
+{"message": "Done with supply_chain_war_game.StreamingChat request for 'can i get 3000 units from supplier a'", "user_id": "None", "Timestamp": "2026-07-10T21:49:03.030460", "source": "HttpServer", "message_type": "Other", "request_id": "request-9"}
+{"message": "200 POST /api/v1/supply_chain_war_game/streaming_chat (::1) 2533.41ms", "user_id": "None", "Timestamp": "2026-07-10T21:49:03.031460", "source": "HttpServer", "message_type": "Other", "request_id": "request-9"}
+{"message": "Finish supply_chain_war_game/streaming_chat", "user_id": "None", "Timestamp": "2026-07-10T21:49:03.031460", "source": "HttpServer", "message_type": "Other", "request_id": "request-9"}
+{"message": "Stats: {'NumProcessing': 0, 'Total': 9, 'supply_chain_war_game/connectivity': 3, '/api/v1/list': 1, 'supply_chain_war_game/streaming_chat': 5}", "user_id": "None", "Timestamp": "2026-07-10T21:49:03.031460", "source": "HttpServer", "message_type": "Other", "request_id": "request-9"}
+{"message": "Start supply_chain_war_game/connectivity", "user_id": "None", "Timestamp": "2026-07-10T21:49:22.124214", "source": "HttpServer", "message_type": "Other", "request_id": "request-10"}
+{"message": "Received a supply_chain_war_game.Connectivity request for connectivity request", "user_id": "None", "Timestamp": "2026-07-10T21:49:22.125584", "source": "HttpServer", "message_type": "Other", "request_id": "request-10"}
+{"message": "Agent network 'supply_chain_war_game' (ID: 2613012352320) used for operation: connectivity", "user_id": "None", "Timestamp": "2026-07-10T21:49:22.125584", "source": "HttpServer", "message_type": "Other", "request_id": "None"}
+{"message": "Done with supply_chain_war_game.Connectivity request for connectivity request", "user_id": "None", "Timestamp": "2026-07-10T21:49:22.457767", "source": "HttpServer", "message_type": "Other", "request_id": "request-10"}
+{"message": "200 GET /api/v1/supply_chain_war_game/connectivity (::1) 336.79ms", "user_id": "None", "Timestamp": "2026-07-10T21:49:22.459003", "source": "HttpServer", "message_type": "Other", "request_id": "request-10"}
+{"message": "Finish supply_chain_war_game/connectivity", "user_id": "None", "Timestamp": "2026-07-10T21:49:22.459003", "source": "HttpServer", "message_type": "Other", "request_id": "request-10"}
+{"message": "Start supply_chain_war_game/connectivity", "user_id": "None", "Timestamp": "2026-07-10T21:49:22.876556", "source": "HttpServer", "message_type": "Other", "request_id": "request-11"}
+{"message": "Received a supply_chain_war_game.Connectivity request for connectivity request", "user_id": "None", "Timestamp": "2026-07-10T21:49:22.877560", "source": "HttpServer", "message_type": "Other", "request_id": "request-11"}
+{"message": "Agent network 'supply_chain_war_game' (ID: 2613012352320) used for operation: connectivity", "user_id": "None", "Timestamp": "2026-07-10T21:49:22.877560", "source": "HttpServer", "message_type": "Other", "request_id": "None"}
+{"message": "Done with supply_chain_war_game.Connectivity request for connectivity request", "user_id": "None", "Timestamp": "2026-07-10T21:49:23.085713", "source": "HttpServer", "message_type": "Other", "request_id": "request-11"}
+{"message": "200 GET /api/v1/supply_chain_war_game/connectivity (::1) 228.19ms", "user_id": "None", "Timestamp": "2026-07-10T21:49:23.086713", "source": "HttpServer", "message_type": "Other", "request_id": "request-11"}
+{"message": "Finish supply_chain_war_game/connectivity", "user_id": "None", "Timestamp": "2026-07-10T21:49:23.086713", "source": "HttpServer", "message_type": "Other", "request_id": "request-11"}
+{"message": "Start supply_chain_war_game/connectivity", "user_id": "None", "Timestamp": "2026-07-10T21:49:24.837617", "source": "HttpServer", "message_type": "Other", "request_id": "request-12"}
+{"message": "Received a supply_chain_war_game.Connectivity request for connectivity request", "user_id": "None", "Timestamp": "2026-07-10T21:49:24.837617", "source": "HttpServer", "message_type": "Other", "request_id": "request-12"}
+{"message": "Agent network 'supply_chain_war_game' (ID: 2613012352320) used for operation: connectivity", "user_id": "None", "Timestamp": "2026-07-10T21:49:24.837617", "source": "HttpServer", "message_type": "Other", "request_id": "None"}
+{"message": "Done with supply_chain_war_game.Connectivity request for connectivity request", "user_id": "None", "Timestamp": "2026-07-10T21:49:25.094793", "source": "HttpServer", "message_type": "Other", "request_id": "request-12"}
+{"message": "200 GET /api/v1/supply_chain_war_game/connectivity (::1) 260.18ms", "user_id": "None", "Timestamp": "2026-07-10T21:49:25.095793", "source": "HttpServer", "message_type": "Other", "request_id": "request-12"}
+{"message": "Finish supply_chain_war_game/connectivity", "user_id": "None", "Timestamp": "2026-07-10T21:49:25.095793", "source": "HttpServer", "message_type": "Other", "request_id": "request-12"}
+{"message": "Start /api/v1/list", "user_id": "None", "Timestamp": "2026-07-10T21:49:25.115793", "source": "HttpServer", "message_type": "Other", "request_id": "request-13"}
+{"message": "200 GET /api/v1/list (::1) 7.00ms", "user_id": "None", "Timestamp": "2026-07-10T21:49:25.116793", "source": "HttpServer", "message_type": "Other", "request_id": "request-13"}
+{"message": "Finish /api/v1/list", "user_id": "None", "Timestamp": "2026-07-10T21:49:25.116793", "source": "HttpServer", "message_type": "Other", "request_id": "request-13"}
+{"message": "Start supply_chain_war_game/streaming_chat", "user_id": "None", "Timestamp": "2026-07-10T21:49:44.075268", "source": "HttpServer", "message_type": "Other", "request_id": "request-14"}
+{"message": "Received a supply_chain_war_game.StreamingChat request for 'Give me a full status briefing on the supply chain.'", "user_id": "None", "Timestamp": "2026-07-10T21:49:44.076267", "source": "HttpServer", "message_type": "Other", "request_id": "request-14"}
+{"message": "Agent network 'supply_chain_war_game' (ID: 2613012352320) used for operation: streaming_chat", "user_id": "None", "Timestamp": "2026-07-10T21:49:44.079265", "source": "HttpServer", "message_type": "Other", "request_id": "None"}
+{"message": "Calling class coded_tools.supply_chain_war_game.disruption_control.GetSimulationStatus", "user_id": "None", "Timestamp": "2026-07-10T21:49:46.999964", "source": "HttpServer", "message_type": "Other", "request_id": "request-14"}
+{"message": "Calling class coded_tools.supply_chain_war_game.supplier_status.SupplierBStatusAPI", "user_id": "None", "Timestamp": "2026-07-10T21:49:47.861087", "source": "HttpServer", "message_type": "Other", "request_id": "request-14"}
+{"message": "Calling class coded_tools.supply_chain_war_game.supplier_status.SupplierAStatusAPI", "user_id": "None", "Timestamp": "2026-07-10T21:49:47.896894", "source": "HttpServer", "message_type": "Other", "request_id": "request-14"}
+{"message": "Request reporting: {
+    "token_accounting": {
+        "total_tokens": 40653,
+        "prompt_tokens": 35053,
+        "completion_tokens": 5600,
+        "successful_requests": 28,
+        "empty_responses": 0,
+        "total_cost": 0.0,
+        "time_taken_in_seconds": 15.374576330184937,
+        "caveats": [
+            "External agent token usage is not included.",
+            "Token counts are approximate and estimated using tiktoken.",
+            "time_taken_in_seconds includes overhead from Langchain and Neuro SAN"
+        ],
+        "models": {
+            "ChatMistralAI": {
+                "mistral-small-latest": {
+                    "total_tokens": 40653,
+                    "prompt_tokens": 35053,
+                    "completion_tokens": 5600,
+                    "successful_requests": 28,
+                    "empty_responses": 0,
+                    "total_cost": 0.0,
+                    "time_taken_in_seconds": 40.91392517089844
+                }
+            }
+        }
+    }
+}", "user_id": "None", "Timestamp": "2026-07-10T21:49:59.487159", "source": "HttpServer", "message_type": "Other", "request_id": "request-14"}
+{"message": "Done with supply_chain_war_game.StreamingChat request for 'Give me a full status briefing on the supply chain.'", "user_id": "None", "Timestamp": "2026-07-10T21:49:59.487159", "source": "HttpServer", "message_type": "Other", "request_id": "request-14"}
+{"message": "200 POST /api/v1/supply_chain_war_game/streaming_chat (::1) 15416.51ms", "user_id": "None", "Timestamp": "2026-07-10T21:49:59.488367", "source": "HttpServer", "message_type": "Other", "request_id": "request-14"}
+{"message": "Finish supply_chain_war_game/streaming_chat", "user_id": "None", "Timestamp": "2026-07-10T21:49:59.488367", "source": "HttpServer", "message_type": "Other", "request_id": "request-14"}
+{"message": "Stats: {'NumProcessing': 0, 'Total': 14, 'supply_chain_war_game/connectivity': 6, '/api/v1/list': 2, 'supply_chain_war_game/streaming_chat': 6}", "user_id": "None", "Timestamp": "2026-07-10T21:49:59.488367", "source": "HttpServer", "message_type": "Other", "request_id": "request-14"}
+{"message": "Start supply_chain_war_game/streaming_chat", "user_id": "None", "Timestamp": "2026-07-10T21:50:51.847081", "source": "HttpServer", "message_type": "Other", "request_id": "request-15"}
+{"message": "Received a supply_chain_war_game.StreamingChat request for 'can i get three thousand units from suppliera'", "user_id": "None", "Timestamp": "2026-07-10T21:50:51.848079", "source": "HttpServer", "message_type": "Other", "request_id": "request-15"}
+{"message": "Agent network 'supply_chain_war_game' (ID: 2613012352320) used for operation: streaming_chat", "user_id": "None", "Timestamp": "2026-07-10T21:50:51.852080", "source": "HttpServer", "message_type": "Other", "request_id": "None"}
+{"message": "Calling class coded_tools.supply_chain_war_game.supplier_status.SupplierAStatusAPI", "user_id": "None", "Timestamp": "2026-07-10T21:50:55.706975", "source": "HttpServer", "message_type": "Other", "request_id": "request-15"}
+{"message": "Request reporting: {
+    "token_accounting": {
+        "total_tokens": 22868,
+        "prompt_tokens": 21098,
+        "completion_tokens": 1770,
+        "successful_requests": 15,
+        "empty_responses": 0,
+        "total_cost": 0.0,
+        "time_taken_in_seconds": 10.885530471801758,
+        "caveats": [
+            "External agent token usage is not included.",
+            "Token counts are approximate and estimated using tiktoken.",
+            "time_taken_in_seconds includes overhead from Langchain and Neuro SAN"
+        ],
+        "models": {
+            "ChatMistralAI": {
+                "mistral-small-latest": {
+                    "total_tokens": 22868,
+                    "prompt_tokens": 21098,
+                    "completion_tokens": 1770,
+                    "successful_requests": 15,
+                    "empty_responses": 0,
+                    "total_cost": 0.0,
+                    "time_taken_in_seconds": 21.917564153671265
+                }
+            }
+        }
+    }
+}", "user_id": "None", "Timestamp": "2026-07-10T21:51:02.768887", "source": "HttpServer", "message_type": "Other", "request_id": "request-15"}
+{"message": "Done with supply_chain_war_game.StreamingChat request for 'can i get three thousand units from suppliera'", "user_id": "None", "Timestamp": "2026-07-10T21:51:02.768887", "source": "HttpServer", "message_type": "Other", "request_id": "request-15"}
+{"message": "200 POST /api/v1/supply_chain_war_game/streaming_chat (::1) 10926.81ms", "user_id": "None", "Timestamp": "2026-07-10T21:51:02.769890", "source": "HttpServer", "message_type": "Other", "request_id": "request-15"}
+{"message": "Finish supply_chain_war_game/streaming_chat", "user_id": "None", "Timestamp": "2026-07-10T21:51:02.769890", "source": "HttpServer", "message_type": "Other", "request_id": "request-15"}
+{"message": "Stats: {'NumProcessing': 0, 'Total': 15, 'supply_chain_war_game/connectivity': 6, '/api/v1/list': 2, 'supply_chain_war_game/streaming_chat': 7}", "user_id": "None", "Timestamp": "2026-07-10T21:51:02.770887", "source": "HttpServer", "message_type": "Other", "request_id": "request-15"}
+{"message": "Start supply_chain_war_game/streaming_chat", "user_id": "None", "Timestamp": "2026-07-10T21:51:51.578814", "source": "HttpServer", "message_type": "Other", "request_id": "request-16"}
+{"message": "Received a supply_chain_war_game.StreamingChat request for 'Proceed with ordering 3,000 units from Supplier A (acknowledging the 72-day delay)?'", "user_id": "None", "Timestamp": "2026-07-10T21:51:51.579812", "source": "HttpServer", "message_type": "Other", "request_id": "request-16"}
+{"message": "Agent network 'supply_chain_war_game' (ID: 2613012352320) used for operation: streaming_chat", "user_id": "None", "Timestamp": "2026-07-10T21:51:51.585814", "source": "HttpServer", "message_type": "Other", "request_id": "None"}
+{"message": "Calling class coded_tools.supply_chain_war_game.supplier_status.SupplierBStatusAPI", "user_id": "None", "Timestamp": "2026-07-10T21:51:55.200170", "source": "HttpServer", "message_type": "Other", "request_id": "request-16"}
+{"message": "Calling class coded_tools.supply_chain_war_game.supplier_status.SupplierAStatusAPI", "user_id": "None", "Timestamp": "2026-07-10T21:51:55.216196", "source": "HttpServer", "message_type": "Other", "request_id": "request-16"}
+{"message": "Request reporting: {
+    "token_accounting": {
+        "total_tokens": 29883,
+        "prompt_tokens": 26823,
+        "completion_tokens": 3060,
+        "successful_requests": 18,
+        "empty_responses": 0,
+        "total_cost": 0.0,
+        "time_taken_in_seconds": 11.880677700042725,
+        "caveats": [
+            "External agent token usage is not included.",
+            "Token counts are approximate and estimated using tiktoken.",
+            "time_taken_in_seconds includes overhead from Langchain and Neuro SAN"
+        ],
+        "models": {
+            "ChatMistralAI": {
+                "mistral-small-latest": {
+                    "total_tokens": 29883,
+                    "prompt_tokens": 26823,
+                    "completion_tokens": 3060,
+                    "successful_requests": 18,
+                    "empty_responses": 0,
+                    "total_cost": 0.0,
+                    "time_taken_in_seconds": 30.323257446289062
+                }
+            }
+        }
+    }
+}", "user_id": "None", "Timestamp": "2026-07-10T21:52:03.500018", "source": "HttpServer", "message_type": "Other", "request_id": "request-16"}
+{"message": "Done with supply_chain_war_game.StreamingChat request for 'Proceed with ordering 3,000 units from Supplier A (acknowledging the 72-day delay)?'", "user_id": "None", "Timestamp": "2026-07-10T21:52:03.501019", "source": "HttpServer", "message_type": "Other", "request_id": "request-16"}
+{"message": "200 POST /api/v1/supply_chain_war_game/streaming_chat (::1) 11925.20ms", "user_id": "None", "Timestamp": "2026-07-10T21:52:03.501019", "source": "HttpServer", "message_type": "Other", "request_id": "request-16"}
+{"message": "Finish supply_chain_war_game/streaming_chat", "user_id": "None", "Timestamp": "2026-07-10T21:52:03.501019", "source": "HttpServer", "message_type": "Other", "request_id": "request-16"}
+{"message": "Stats: {'NumProcessing': 0, 'Total': 16, 'supply_chain_war_game/connectivity': 6, '/api/v1/list': 2, 'supply_chain_war_game/streaming_chat': 8}", "user_id": "None", "Timestamp": "2026-07-10T21:52:03.501019", "source": "HttpServer", "message_type": "Other", "request_id": "request-16"}
+{"message": "Start supply_chain_war_game/streaming_chat", "user_id": "None", "Timestamp": "2026-07-10T21:52:54.297417", "source": "HttpServer", "message_type": "Other", "request_id": "request-17"}
+{"message": "Received a supply_chain_war_game.StreamingChat request for 'no port strike in a removed'", "user_id": "None", "Timestamp": "2026-07-10T21:52:54.298394", "source": "HttpServer", "message_type": "Other", "request_id": "request-17"}
+{"message": "Agent network 'supply_chain_war_game' (ID: 2613012352320) used for operation: streaming_chat", "user_id": "None", "Timestamp": "2026-07-10T21:52:54.302411", "source": "HttpServer", "message_type": "Other", "request_id": "None"}
+{"message": "Calling class coded_tools.supply_chain_war_game.disruption_control.InjectDisruption", "user_id": "None", "Timestamp": "2026-07-10T21:52:56.261947", "source": "HttpServer", "message_type": "Other", "request_id": "request-17"}
+{"message": "Injecting disruption: resolve_event on all (severity=None)", "user_id": "None", "Timestamp": "2026-07-10T21:52:56.262947", "source": "HttpServer", "message_type": "Other", "request_id": "request-17"}
+{"message": "Calling class coded_tools.supply_chain_war_game.logistics.RouteOptimizer", "user_id": "None", "Timestamp": "2026-07-10T21:52:59.685226", "source": "HttpServer", "message_type": "Other", "request_id": "request-17"}
+{"message": "Calling class coded_tools.supply_chain_war_game.warehouse.WarehouseInventoryChecker", "user_id": "None", "Timestamp": "2026-07-10T21:52:59.780788", "source": "HttpServer", "message_type": "Other", "request_id": "request-17"}
+{"message": "Calling class coded_tools.supply_chain_war_game.supplier_status.SupplierAStatusAPI", "user_id": "None", "Timestamp": "2026-07-10T21:53:01.864683", "source": "HttpServer", "message_type": "Other", "request_id": "request-17"}
+{"message": "Request reporting: {
+    "token_accounting": {
+        "total_tokens": 46488,
+        "prompt_tokens": 42164,
+        "completion_tokens": 4324,
+        "successful_requests": 25,
+        "empty_responses": 0,
+        "total_cost": 0.0,
+        "time_taken_in_seconds": 19.198997497558594,
+        "caveats": [
+            "External agent token usage is not included.",
+            "Token counts are approximate and estimated using tiktoken.",
+            "time_taken_in_seconds includes overhead from Langchain and Neuro SAN"
+        ],
+        "models": {
+            "ChatMistralAI": {
+                "mistral-small-latest": {
+                    "total_tokens": 46488,
+                    "prompt_tokens": 42164,
+                    "completion_tokens": 4324,
+                    "successful_requests": 25,
+                    "empty_responses": 0,
+                    "total_cost": 0.0,
+                    "time_taken_in_seconds": 42.88126039505005
+                }
+            }
+        }
+    }
+}", "user_id": "None", "Timestamp": "2026-07-10T21:53:13.540191", "source": "HttpServer", "message_type": "Other", "request_id": "request-17"}
+{"message": "Done with supply_chain_war_game.StreamingChat request for 'no port strike in a removed'", "user_id": "None", "Timestamp": "2026-07-10T21:53:13.540191", "source": "HttpServer", "message_type": "Other", "request_id": "request-17"}
+{"message": "200 POST /api/v1/supply_chain_war_game/streaming_chat (::1) 19246.20ms", "user_id": "None", "Timestamp": "2026-07-10T21:53:13.540191", "source": "HttpServer", "message_type": "Other", "request_id": "request-17"}
+{"message": "Finish supply_chain_war_game/streaming_chat", "user_id": "None", "Timestamp": "2026-07-10T21:53:13.541193", "source": "HttpServer", "message_type": "Other", "request_id": "request-17"}
+{"message": "Stats: {'NumProcessing': 0, 'Total': 17, 'supply_chain_war_game/connectivity': 6, '/api/v1/list': 2, 'supply_chain_war_game/streaming_chat': 9}", "user_id": "None", "Timestamp": "2026-07-10T21:53:13.541193", "source": "HttpServer", "message_type": "Other", "request_id": "request-17"}
+{"message": "Start supply_chain_war_game/streaming_chat", "user_id": "None", "Timestamp": "2026-07-10T21:54:06.058662", "source": "HttpServer", "message_type": "Other", "request_id": "request-18"}
+{"message": "Received a supply_chain_war_game.StreamingChat request for 'Adjust the order quantity or split it between Supplier A and Supplier B?'", "user_id": "None", "Timestamp": "2026-07-10T21:54:06.059663", "source": "HttpServer", "message_type": "Other", "request_id": "request-18"}
+{"message": "Agent network 'supply_chain_war_game' (ID: 2613012352320) used for operation: streaming_chat", "user_id": "None", "Timestamp": "2026-07-10T21:54:06.061656", "source": "HttpServer", "message_type": "Other", "request_id": "None"}
+{"message": "Calling class coded_tools.supply_chain_war_game.logistics.RouteOptimizer", "user_id": "None", "Timestamp": "2026-07-10T21:54:08.874770", "source": "HttpServer", "message_type": "Other", "request_id": "request-18"}
+{"message": "Calling class coded_tools.supply_chain_war_game.warehouse.WarehouseInventoryChecker", "user_id": "None", "Timestamp": "2026-07-10T21:54:08.981766", "source": "HttpServer", "message_type": "Other", "request_id": "request-18"}
+{"message": "Calling class coded_tools.supply_chain_war_game.supplier_status.SupplierBStatusAPI", "user_id": "None", "Timestamp": "2026-07-10T21:54:10.011332", "source": "HttpServer", "message_type": "Other", "request_id": "request-18"}
+{"message": "Calling class coded_tools.supply_chain_war_game.supplier_status.SupplierAStatusAPI", "user_id": "None", "Timestamp": "2026-07-10T21:54:10.146249", "source": "HttpServer", "message_type": "Other", "request_id": "request-18"}
+{"message": "Request reporting: {
+    "token_accounting": {
+        "total_tokens": 49620,
+        "prompt_tokens": 42474,
+        "completion_tokens": 7146,
+        "successful_requests": 26,
+        "empty_responses": 0,
+        "total_cost": 0.0,
+        "time_taken_in_seconds": 18.30940580368042,
+        "caveats": [
+            "External agent token usage is not included.",
+            "Token counts are approximate and estimated using tiktoken.",
+            "time_taken_in_seconds includes overhead from Langchain and Neuro SAN"
+        ],
+        "models": {
+            "ChatMistralAI": {
+                "mistral-small-latest": {
+                    "total_tokens": 49620,
+                    "prompt_tokens": 42474,
+                    "completion_tokens": 7146,
+                    "successful_requests": 26,
+                    "empty_responses": 0,
+                    "total_cost": 0.0,
+                    "time_taken_in_seconds": 48.90578246116638
+                }
+            }
+        }
+    }
+}", "user_id": "None", "Timestamp": "2026-07-10T21:54:24.400902", "source": "HttpServer", "message_type": "Other", "request_id": "request-18"}
+{"message": "Done with supply_chain_war_game.StreamingChat request for 'Adjust the order quantity or split it between Supplier A and Supplier B?'", "user_id": "None", "Timestamp": "2026-07-10T21:54:24.400902", "source": "HttpServer", "message_type": "Other", "request_id": "request-18"}
+{"message": "200 POST /api/v1/supply_chain_war_game/streaming_chat (::1) 18346.24ms", "user_id": "None", "Timestamp": "2026-07-10T21:54:24.401901", "source": "HttpServer", "message_type": "Other", "request_id": "request-18"}
+{"message": "Finish supply_chain_war_game/streaming_chat", "user_id": "None", "Timestamp": "2026-07-10T21:54:24.401901", "source": "HttpServer", "message_type": "Other", "request_id": "request-18"}
+{"message": "Stats: {'NumProcessing': 0, 'Total': 18, 'supply_chain_war_game/connectivity': 6, '/api/v1/list': 2, 'supply_chain_war_game/streaming_chat': 10}", "user_id": "None", "Timestamp": "2026-07-10T21:54:24.401901", "source": "HttpServer", "message_type": "Other", "request_id": "request-18"}
+{"message": "Start supply_chain_war_game/streaming_chat", "user_id": "None", "Timestamp": "2026-07-10T21:55:42.281368", "source": "HttpServer", "message_type": "Other", "request_id": "request-19"}
+{"message": "Received a supply_chain_war_game.StreamingChat request for 'what all items i can get from supplier a'", "user_id": "None", "Timestamp": "2026-07-10T21:55:42.282368", "source": "HttpServer", "message_type": "Other", "request_id": "request-19"}
+{"message": "Agent network 'supply_chain_war_game' (ID: 2613012352320) used for operation: streaming_chat", "user_id": "None", "Timestamp": "2026-07-10T21:55:42.285368", "source": "HttpServer", "message_type": "Other", "request_id": "None"}
+{"message": "Calling class coded_tools.supply_chain_war_game.supplier_status.SupplierAStatusAPI", "user_id": "None", "Timestamp": "2026-07-10T21:55:45.782731", "source": "HttpServer", "message_type": "Other", "request_id": "request-19"}
+{"message": "Request reporting: {
+    "token_accounting": {
+        "total_tokens": 34884,
+        "prompt_tokens": 33281,
+        "completion_tokens": 1603,
+        "successful_requests": 15,
+        "empty_responses": 0,
+        "total_cost": 0.0,
+        "time_taken_in_seconds": 9.931938171386719,
+        "caveats": [
+            "External agent token usage is not included.",
+            "Token counts are approximate and estimated using tiktoken.",
+            "time_taken_in_seconds includes overhead from Langchain and Neuro SAN"
+        ],
+        "models": {
+            "ChatMistralAI": {
+                "mistral-small-latest": {
+                    "total_tokens": 34884,
+                    "prompt_tokens": 33281,
+                    "completion_tokens": 1603,
+                    "successful_requests": 15,
+                    "empty_responses": 0,
+                    "total_cost": 0.0,
+                    "time_taken_in_seconds": 20.487579822540283
+                }
+            }
+        }
+    }
+}", "user_id": "None", "Timestamp": "2026-07-10T21:55:52.262534", "source": "HttpServer", "message_type": "Other", "request_id": "request-19"}
+{"message": "Done with supply_chain_war_game.StreamingChat request for 'what all items i can get from supplier a'", "user_id": "None", "Timestamp": "2026-07-10T21:55:52.262534", "source": "HttpServer", "message_type": "Other", "request_id": "request-19"}
+{"message": "200 POST /api/v1/supply_chain_war_game/streaming_chat (::1) 9984.57ms", "user_id": "None", "Timestamp": "2026-07-10T21:55:52.263933", "source": "HttpServer", "message_type": "Other", "request_id": "request-19"}
+{"message": "Finish supply_chain_war_game/streaming_chat", "user_id": "None", "Timestamp": "2026-07-10T21:55:52.263933", "source": "HttpServer", "message_type": "Other", "request_id": "request-19"}
+{"message": "Stats: {'NumProcessing': 0, 'Total': 19, 'supply_chain_war_game/connectivity': 6, '/api/v1/list': 2, 'supply_chain_war_game/streaming_chat': 11}", "user_id": "None", "Timestamp": "2026-07-10T21:55:52.263933", "source": "HttpServer", "message_type": "Other", "request_id": "request-19"}
